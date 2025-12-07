@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pilih Ketua OSIS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🗳️ PEMILIHAN KETUA OSIS PERIODE 2026-2027</h1>
+    <p class="subtitle">Pilih Salah Satu Pasangan Calon!!!</p>
+
+    <div class="candidates" id="candidatesSection">
+      <div class="candidate">
+        <img src="assets/paslon1.jpg.jpeg" alt="Paslon 1">
+        <h2>Paslon 1</h2>
+        <p><strong>Hanif & Najmu</strong></p>
+        <p class="visi">Visi: Membangun OSIS yang inovatif, solid, dan peduli sesama.</p>
+        <button onclick="vote(1)">Pilih Paslon 1</button>
+      </div>
+
+      <div class="candidate">
+        <img src="assets/paslon2.jpg.jpeg" alt="Paslon 2">
+        <h2>Paslon 2</h2>
+        <p><strong>Airadinda & Mulki</strong></p>
+        <p class="visi">Visi: Mewujudkan sekolah yang kreatif, disiplin, dan berprestasi.</p>
+        <button onclick="vote(2)">Pilih Paslon 2</button>
+      </div>
+    </div>
+
+    <div class="result" id="resultBox" style="display: none;">
+      <h2>✅ Terima kasih telah memilih!</h2>
+      <p>Kamu memilih: <strong id="chosen"></strong></p>
+      <p id="countdown">Kembali ke pemilihan dalam <span id="seconds">8</span> detik...</p>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (HANYA 1 KALI!) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // 🔑 GANTI DENGAN URL FIREBASE ASLI KAMU!
+    const firebaseConfig = {
+      databaseURL: "https://osis-voting-12345-default-rtdb.asia-southeast1.firebasedatabase.app"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
