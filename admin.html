@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - Hasil Pemungutan Suara</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .chart-container {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .bar {
+      height: 50px;
+      margin: 20px 0;
+      background: linear-gradient(90deg, #ff7043, #ff5722);
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-left: 15px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .bar-label {
+      width: 180px;
+      font-size: 1.1rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 15px;
+      min-width: 50px;
+    }
+
+    .total-box {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #a7ffeb;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <h1>🧑‍💼 PANEL ADMIN - HASIL PEMILIHAN OSIS</h1>
+    <p class="subtitle">Update real-time • Data dari localStorage</p>
+
+    <div class="chart-container">
+      <h2>📊 Hasil Suara (Diagram Batang)</h2>
+      
+      <div class="bar">
+        <div class="bar-label">Paslon 1<br><small>Ahmad & Siti</small></div>
+        <div class="bar-fill" id="bar1">0</div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-label">Paslon 2<br><small>Budi & Rina</small></div>
+        <div class="bar-fill" id="bar2">0</div>
+      </div>
+
+      <div class="total-box">
+        Total Suara: <span id="totalVotes">0</span>
+      </div>
+    </div>
+
+    <button onclick="resetVotes()" style="background: #f44336; margin-top: 20px;">
+      ⚠️ Reset Semua Suara
+    </button>
+  </div>
+
+  <script src="admin.js"></script>
+
+ <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // 🔑 GANTI DENGAN URL FIREBASE ASLI KAMU!
+    const firebaseConfig = {
+      databaseURL: "https://osis-voting-12345-default-rtdb.asia-southeast1.firebasedatabase.app"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+</body>
+</html>
